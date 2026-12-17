@@ -41,7 +41,7 @@ The language and compiler repositories remain authoritative for guest-language s
 2. define dependency boundaries.
 3. qualify a three-node mixed-backend deployment.
 
-Subsequent milestones include integration with existing runtime components, mixed-backend execution, failure recovery and operational documentation. API names, implementation languages and packaging remain subject to design review.
+Subsequent milestones include integration with existing runtime components, mixed-backend execution, failure recovery and operational documentation. API names and packaging remain subject to design review.
 
 ## Verification and acceptance
 
@@ -82,3 +82,11 @@ This repository is being initialized. Build commands, installation instructions,
 ## License
 
 A license has not been selected in this README. Consult the repository's LICENSE file when one is published.
+
+## Mandatory implementation and testing language policy
+
+**Only Rust and Atto (AttoLang) are approved for implementation or testing.** This applies to production code, prototypes, executable fixtures, test harnesses, integration tests, fuzzers, simulations, benchmarks and executable verification tooling. No other programming language is approved for these purposes. Documentation, declarative configuration and non-executable data are not programming-language exceptions. External technology references do not authorize other implementation or testing languages.
+
+## Messaging and discovery architecture
+
+Support ZeroMQ-inspired brokerless direct messaging, optional active-active live and durable brokers, and hybrid routing through Proxy actors. Distinguish network, node, service, actor and capability discovery. Reuse Theatre and Ensemble for activation and routing. Multiple active brokers and shard leaders are supported; exclusive ownership requires fencing and one authoritative writer per shard. Multi-writer replication requires compatible data semantics. Delivery topology is independent of durability and acknowledgment guarantees. These are design targets.
