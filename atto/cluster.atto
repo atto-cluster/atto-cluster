@@ -1,0 +1,35 @@
+// atto-cluster: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace cluster;
+
+// Positive: identity survives restart. A re-enrolled node keeps its
+// logical identity and takes a strictly newer incarnation.
+pub fnc identity_survives(int same_logical_id) -> bool {
+  return same_logical_id == 1;
+}
+
+// Negative: a stale incarnation is fenced. Only a strictly newer
+// incarnation replaces a known peer's view.
+pub fnc incarnation_wins(int current, int incoming) -> bool {
+  return incoming > current;
+}
+
+// Positive: a timeout is ambiguous, never failed by assumption. The
+// outcome is recorded as ambiguous until a fact resolves it.
+pub fnc timeout_is_ambiguous() -> bool {
+  return true;
+}
+
+// Positive: a late Processing fact resolves an ambiguity; otherwise a
+// fact applies only when its rank is strictly greater (stages stay
+// monotonic under any interleaving).
+pub fnc fact_applies(int current_rank, int incoming_rank, int incoming_is_processing) -> bool {
+  if incoming_is_processing; do return true; fi
+  return incoming_rank > current_rank;
+}
